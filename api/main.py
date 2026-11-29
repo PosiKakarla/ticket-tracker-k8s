@@ -99,5 +99,5 @@ def create_ticket(ticket: Ticket):
         cache.delete(CACHE_KEY)
     except redis.RedisError:
         pass
-    return row# cache test
-# cache test 2
+    return row
+
