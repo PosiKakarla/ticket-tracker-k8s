@@ -1,0 +1,17 @@
+<!doctype html>
+<title>Ticket Tracker</title>
+<h1>Ticket Tracker</h1>
+<ul id="list"><li>Loading...</li></ul>
+<script>
+const list = document.getElementById("list");
+fetch("/api/tickets")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(tickets => {
+    list.replaceChildren(...tickets.map(t => {
+      const li = document.createElement("li");
+      li.textContent = `${t.title} | due ${t.due_at} | ${t.breached ? "BREACHED" : "OK"}`;
+      return li;
+    }));
+  })
+  .catch(e => list.textContent = "API unavailable: " + e.message);
+</script>
