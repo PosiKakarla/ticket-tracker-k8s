@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: api }
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      containers:
+        - name: api
+          image: ticket-api:v1
+          ports:
+            - containerPort: 8000
+          envFrom: # load every key as an env variable
+            - configMapRef: { name: app-config }
+            - secretRef: { name: app-secret }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: { app: api }
+  ports:
+    - port: 8000
+      targetPort: 8000
