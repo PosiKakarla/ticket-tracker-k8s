@@ -1,0 +1,15 @@
+existingSecret: app-secret
+config:
+  dbName: tickets
+  dbUser: tickets
+api:
+  replicas: 2
+  image: ticket-api:v1
+web:
+  replicas: 1
+  image: ticket-web:v1
+postgres:
+  image: postgres:17-alpine
+redis:
+  replicas: 1
+  image: redis:7-alpine

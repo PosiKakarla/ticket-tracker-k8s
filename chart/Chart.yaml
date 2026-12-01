@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ticket-tracker
+description: 4-service ticket tracker with SLA tracking
+type: application
+version: 0.1.0
+appVersion: "v1"

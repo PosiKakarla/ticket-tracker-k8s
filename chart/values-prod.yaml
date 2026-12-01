@@ -1,0 +1,5 @@
+api:
+  replicas: 3
+web:
+  replicas: 2
+
