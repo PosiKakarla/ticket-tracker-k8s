@@ -5,11 +5,15 @@ config:
 api:
   replicas: 2
   image: ticket-api:v1
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 256Mi }
 web:
   replicas: 1
   image: ticket-web:v1
 postgres:
   image: postgres:17-alpine
+  storage: 1Gi
 redis:
   replicas: 1
   image: redis:7-alpine
